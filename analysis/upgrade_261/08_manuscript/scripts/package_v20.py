@@ -4,7 +4,6 @@ BASE = r'E:\宫颈癌巨胞饮(Macropinocytosis)探究\多组学整合_巨胞饮
 OUT = os.path.join(BASE, 'v20_high_density_package.zip')
 files = [
     'Cervical_Cancer_Macropinocytosis_Biomolecules_v20_strict.docx',
-    'Supplementary_Materials_v20.docx',
     'Supplementary_Tables_v20.xlsx',
     'Table_S4_MP110_gene_set.csv',
     'README_v20.md',
