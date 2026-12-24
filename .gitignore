@@ -1,0 +1,48 @@
+# Large data and derived objects (obtain from public repositories)
+*.rds
+*.RData
+*.Rdata
+*.h5
+*.h5ad
+*.loom
+*.hic
+*.cool
+*.mcool
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bai
+*.bedgraph
+*.bw
+*.bigwig
+*.pdb
+*.cif
+*.dcd
+*.xtc
+*.trr
+*.chk
+
+# Environments and caches
+renv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# Logs and archives
+*.log
+*.tmp
+*.zip
+**/figures_main/
+**/results/
+**/06_integration/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
