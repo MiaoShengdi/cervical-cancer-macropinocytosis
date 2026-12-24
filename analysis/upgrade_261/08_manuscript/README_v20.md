@@ -1,6 +1,6 @@
 # v20 high-density submission package
 
-This package is the strict submission version with a high-density seven-figure main display and a tables-only Supplementary Materials file.
+This package is the strict submission version with a high-density seven-figure main display and a single tables-only Supplementary Materials workbook.
 
 ## Main manuscript
 - `Cervical_Cancer_Macropinocytosis_Biomolecules_v20_strict.docx`
@@ -18,8 +18,8 @@ This package is the strict submission version with a high-density seven-figure m
 - Figure 7 contains the Hi-C, docking, MD and DepMap analyses.
 
 ## Supplementary Materials
-- `Supplementary_Materials_v20.docx`
-- Contains only the descriptions and guide for Supplementary Tables S1–S4. No Supplementary Figures, Methods or Results prose.
+- No separate Supplementary Materials Word document is used.
+- All supporting information is contained in `Supplementary_Tables_v20.xlsx`; the `README` sheet lists the contents and scope of Tables S1–S4. No Supplementary Figures, Methods or Results prose are included.
 
 ## Supplementary Tables
 - `Supplementary_Tables_v20.xlsx`
@@ -33,5 +33,4 @@ This package is the strict submission version with a high-density seven-figure m
 ## Scripts
 - The v20 build scripts are kept in `../../scripts/`:
   `build_manuscript_v20.py`, `v20_content.py`, `build_figures_v20.py`,
-  `21_figures_v12_clean.R`, `build_supplement_v20.py`, `v20_supp_content.py`,
-  `build_s4_mp110_gene_table.py` and `mp110_gene_annotation.tsv`.
+  `21_figures_v12_clean.R`, `build_s4_mp110_gene_table.py`, `mp110_gene_annotation.tsv` and `package_v20.py`.
