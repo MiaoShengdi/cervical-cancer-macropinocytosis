@@ -1,6 +1,6 @@
 {
-  "title": "Cervical cancer macropinocytosis: analysis code and source tables for an evidence-grading audit (v45)",
-  "description": "Analysis code and source tables for the v45 evidence-grading audit of macropinocytosis-related candidates in cervical cancer. The study integrates public bulk, TCGA-CESC multi-omics and survival, single-cell, spatial transcriptomic and protein data, and evaluates all nine screen-positive genes from a 110-gene CSCC screen (GSK3B, ARPC1B, PIK3CA, ITGB1, SLC38A7, ARPC5, PARD6B, CTNNB1, DHODH) with ACTR2 retained as a negative worked example. v45 includes epithelial decile overlap diagnostics, matched-control floor disclosure, corrected GSE171894 ACTR2 summaries, fully specified Methods seeds and BH families, corrected S2/S31 annotations, TCGA-CSCC adjusted OS sensitivity analyses and GSE44001 diameter-zero transparency analyses. The analysis is entirely in silico and uses publicly available data.",
+  "title": "Cervical cancer macropinocytosis: analysis code and source tables for an evidence-grading audit (v46)",
+  "description": "Analysis code and source tables for the v46 evidence-grading audit of macropinocytosis-related candidates in cervical cancer. The study integrates public bulk, TCGA-CESC multi-omics and survival, single-cell, spatial transcriptomic and protein data, and evaluates all nine screen-positive genes from a 110-gene CSCC screen (GSK3B, ARPC1B, PIK3CA, ITGB1, SLC38A7, ARPC5, PARD6B, CTNNB1, DHODH) with ACTR2 retained as a negative worked example. v46 replaces the panel-restricted random-set comparison with a transcriptome-wide random 99-gene null from 13,805 non-macropinocytosis genes detected in >5% of spots, discloses the L2-regularized logistic overlap weights, separates TCGA sample sizes by assay, corrects the Figure 2D censoring arithmetic, aligns SLC38A7 survival wording with its P values, clarifies restricted versus all-spot OLS/WLS estimates, and synchronizes the Chinese reading version. The analysis is entirely in silico and uses publicly available data.",
   "creators": [
     {"name": "Wu, Jinxin"},
     {"name": "Miao, Shengdi"},
@@ -10,6 +10,6 @@
   "license": "MIT",
   "upload_type": "software",
   "access_right": "open",
-  "version": "v45",
+  "version": "v46",
   "language": "eng"
 }

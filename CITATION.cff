@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or the accompanying source tables, please cite this repository release and the corresponding manuscript."
 title: "Cervical cancer macropinocytosis: analysis code and source tables for an evidence-grading audit"
 type: software
-version: "45.0.0"
+version: "46.0.0"
 date-released: "2026-12-27"
 license: MIT
 doi: "10.5281/zenodo.25665980"

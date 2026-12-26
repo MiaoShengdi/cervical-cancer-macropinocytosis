@@ -1,0 +1,3 @@
+"cohort","n_nonmissing_followup","zero_time_censored","informative_n","events","excluded_events","max_abs_HR_difference","max_abs_P_difference"
+"TCGA-CSCC",227,10,217,54,0,4.44089209850063e-16,4.44089209850063e-16
+"TCGA-ADC",43,2,41,10,0,4.44089209850063e-16,8.04911692853238e-16
