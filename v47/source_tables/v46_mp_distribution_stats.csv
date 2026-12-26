@@ -1,0 +1,4 @@
+metric,value,percentile_all_genes,z_all_genes,n_all_genes,percentile_expressed,z_expressed,n_expressed,random_set_mean,random_set_sd,random_set_z,random_set_empirical_p,null_sets,random_set_size,n_pool
+unweighted_standardized_diff_mp,0.5599577737284167,98.87,3.534,55099.0,95.53,1.792,13895.0,,,,,,,
+depth_weighted_diff_mp_vs_transcriptome_matched_random99,0.26983183327187366,,,,,,,0.193536810233978,0.183154862540803,0.416560182902077,0.365269461077844,500.0,99.0,13805.0
+depth_weighted_diff_mp_vs_transcriptome_unmatched_random99,0.26983183327187366,,,,,,,0.0218323697896318,0.172429112098931,1.43826909774643,0.0778443113772455,500.0,99.0,13805.0

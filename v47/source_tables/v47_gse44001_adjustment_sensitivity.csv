@@ -1,0 +1,31 @@
+gene,model,adjustment,subset,n,events,HR,CI_low,CI_high,P
+ACTR2,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,0.932695414282553,0.661430669605815,1.31521076327189,0.691098795747599
+ARPC1B,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,1.30612014300275,0.894026198143023,1.90816536640753,0.167344818420464
+ARPC5,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,0.903689534851481,0.688091999135025,1.18683951626624,0.466482648190665
+CTNNB1,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,1.24257437322556,0.914540460703703,1.68826983533222,0.164911456611616
+DHODH,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,1.12916514129282,0.819299457852731,1.55622453315478,0.457951882077043
+GSK3B,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,1.06722430953583,0.751648486181766,1.51529304961415,0.71603225794504
+ITGB1,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,1.01915652818302,0.744853663917478,1.39447528991833,0.905580075946631
+PARD6B,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,1.54978978684145,1.19469526988357,2.01042763284074,0.0009675747076684
+PIK3CA,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,0.945739013572671,0.713962876182918,1.25275740746534,0.697323693254065
+SLC38A7,primary_complete_case,tumour diameter + stage (IB2/IIA vs IA2/IB1),diameter_gt0_complete_case,286,38,1.11367525860179,0.796985995462401,1.55620373341965,0.528239240635203
+ACTR2,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,0.948782345080841,0.674066664875343,1.33545832370093,0.763080327648304
+ARPC1B,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,1.31494259747063,0.901096536664323,1.9188554880518,0.155641984450928
+ARPC5,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,0.898617896095453,0.684437423151002,1.17982169862279,0.441573904321877
+CTNNB1,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,1.24630829911824,0.91653360749054,1.69473804752656,0.160272735584975
+DHODH,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,1.12914327742749,0.817583052247249,1.55943122531132,0.460922054968552
+GSK3B,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,1.0649324255009,0.747564205907289,1.51703500772465,0.727489131622942
+ITGB1,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,1.01310052261998,0.74174382782191,1.38372930172774,0.934787148156434
+PARD6B,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,1.55211624614732,1.19504497164026,2.01587797842276,0.0009814331729482
+PIK3CA,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,0.941255059695401,0.710899761034359,1.24625317936965,0.672478179728965
+SLC38A7,sensitivity_diameter0_included,tumour diameter + stage (IB2/IIA vs IA2/IB1),all_diameter_including_zero,300,38,1.10766088008557,0.793242378329776,1.54670584778296,0.548344381152668
+ACTR2,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.00360679526454,0.723825666562919,1.39153203047354,0.982773178429326
+ARPC1B,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.44189732196289,1.0045000247075,2.06975394320091,0.0472213694289733
+ARPC5,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,0.887768520184482,0.673629928940359,1.16997911103846,0.397955178824001
+CTNNB1,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.33007904342187,0.97975547141909,1.80566510048434,0.0674247154054602
+DHODH,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.1561071280352,0.842688956707118,1.58609375482576,0.368599922724128
+GSK3B,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.14170516006499,0.804808383569419,1.61962859623541,0.457598808607045
+ITGB1,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.00045118087687,0.72454560213543,1.3814210760068,0.997813784439275
+PARD6B,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.56746946847032,1.21134369735771,2.02829348924336,0.0006308183407936
+PIK3CA,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,0.904860457515735,0.674216498837628,1.21440583104563,0.505433544961129
+SLC38A7,stage_only_sensitivity,stage (IB2/IIA vs IA2/IB1) only,all_diameter_including_zero,300,38,1.18711524949392,0.850122517818941,1.65769355127369,0.314011245675415

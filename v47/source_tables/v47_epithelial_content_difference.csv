@@ -1,0 +1,3 @@
+statistic,malignant_mean,normal_mean,difference,weighting
+unweighted mean difference,0.2679774173892369,-0.5024193166923732,0.77039673408161,none
+depth-overlap-weighted mean difference,0.24018992008500475,-0.4803629106708911,0.7205528307558958,spot-level depth overlap weights
