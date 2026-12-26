@@ -1,6 +1,6 @@
 {
-  "title": "Cervical cancer macropinocytosis: analysis code and source tables for an evidence-grading audit (v44)",
-  "description": "Analysis code and source tables for the v44 evidence-grading audit of macropinocytosis-related candidates in cervical cancer. The study integrates public bulk, TCGA-CESC multi-omics and survival, single-cell, spatial transcriptomic and protein data, and evaluates all nine screen-positive genes from a 110-gene CSCC screen (GSK3B, ARPC1B, PIK3CA, ITGB1, SLC38A7, ARPC5, PARD6B, CTNNB1, DHODH) with ACTR2 retained as an irreconcilably heterogeneous negative example. The analysis is entirely in silico and uses publicly available data.",
+  "title": "Cervical cancer macropinocytosis: analysis code and source tables for an evidence-grading audit (v45)",
+  "description": "Analysis code and source tables for the v45 evidence-grading audit of macropinocytosis-related candidates in cervical cancer. The study integrates public bulk, TCGA-CESC multi-omics and survival, single-cell, spatial transcriptomic and protein data, and evaluates all nine screen-positive genes from a 110-gene CSCC screen (GSK3B, ARPC1B, PIK3CA, ITGB1, SLC38A7, ARPC5, PARD6B, CTNNB1, DHODH) with ACTR2 retained as a negative worked example. v45 includes epithelial decile overlap diagnostics, matched-control floor disclosure, corrected GSE171894 ACTR2 summaries, fully specified Methods seeds and BH families, corrected S2/S31 annotations, TCGA-CSCC adjusted OS sensitivity analyses and GSE44001 diameter-zero transparency analyses. The analysis is entirely in silico and uses publicly available data.",
   "creators": [
     {"name": "Wu, Jinxin"},
     {"name": "Miao, Shengdi"},
@@ -10,6 +10,6 @@
   "license": "MIT",
   "upload_type": "software",
   "access_right": "open",
-  "version": "v44",
+  "version": "v45",
   "language": "eng"
 }

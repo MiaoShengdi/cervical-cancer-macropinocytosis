@@ -1,0 +1,226 @@
+# -*- coding: utf-8 -*-
+"""Final verification for the v45 submission package."""
+import os, re, hashlib, zipfile, py_compile, sys, csv
+from docx import Document
+from openpyxl import load_workbook
+import pandas as pd
+
+ROOT = r"E:\宫颈癌巨胞饮(Macropinocytosis)探究\多组学整合_巨胞饮\upgrade_261\08_manuscript\v45_high_density"
+MAIN = os.path.join(ROOT, "Cervical_Cancer_Macropinocytosis_Biomolecules_v45_strict.docx")
+CN = os.path.join(ROOT, "Cervical_Cancer_Macropinocytosis_Biomolecules_v45_中文阅读版.docx")
+XLSX = os.path.join(ROOT, "Supplementary_Tables_v45.xlsx")
+README = os.path.join(ROOT, "README_v45.md")
+REPORT = os.path.join(ROOT, "Review_Report_v44_to_v45.docx")
+MANIFEST = os.path.join(ROOT, "CODE_MANIFEST_v45.csv")
+ZIP = os.path.join(ROOT, "v45_high_density_package.zip")
+fails = []
+
+def check(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        fails.append(msg)
+
+def md5(p):
+    return hashlib.md5(open(p, "rb").read()).hexdigest()
+
+check(os.path.exists(MAIN), "main docx exists")
+check(os.path.exists(CN), "Chinese reading docx exists")
+check(os.path.exists(XLSX), "supplementary workbook exists")
+doc = Document(MAIN)
+ps = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+full = "\n".join(ps)
+full_all = full + "\n" + "\n".join(c.text for t in doc.tables for r in t.rows for c in r.cells)
+check(ps[1].startswith("An evidence-grading audit of macropinocytosis-related candidates in cervical cancer"), "title present")
+check("Simple Summary" not in full and "Received:" not in full, "no Simple Summary or Received placeholder")
+abs_txt = next(x for x in ps if x.startswith("Abstract:")).replace("Abstract:", "").strip()
+aw = len(abs_txt.split())
+check(aw == 196, f"abstract length {aw} == 196")
+# core claims
+check("No candidate met criteria (i)–(iii) together" in abs_txt or "No candidate met criteria (i)-(iii) together" in abs_txt, "abstract 0/9 wording present")
+check("single-section spatial estimates are descriptive and are not criterion inputs" in full_all.lower(), "spatial estimates declared descriptive/non-criterion")
+check("0/9 met (i)–(iii) together" in full_all, "overall 0/9 wording present")
+# v45 fixes: positivity wording removed, overlap/extrapolation language
+for bad in ["non-identifiable", "positivity", "permutation floor", "highest in macrophages", "prespecified families", "corrected per-feature", "S1–S50"]:
+    check(bad not in full_all, f"v45 banned wording absent: {bad}")
+for good in ["extrapolation-dependent", "overlap is sparse in the extreme deciles", "empirical matched-control floor",
+             "central 95% matched-control range", "Because overlap was sparse in extreme deciles",
+             "epithelial decile overlap diagnostics", "restricted per-feature unweighted decile mean"]:
+    check(good in full or good in full_all, f"v45 revised wording present: {good}")
+# ACTR2 / single-cell
+check("ACTR2 was similar across mast cells (mean 0.520), macrophages (0.519; range 0.473–0.594), smooth muscle (0.516) and T cells (0.516)" in full, "ACTR2 similar across cell types, not highest")
+# matched-control wording
+check("empirical matched-control floor of raw two-sided P = 0.039" in full and "2/(50+1)" in full, "matched-control empirical floor disclosed")
+check("all five nominal tests attained this empirical floor" in full and "q = 0.212" in full, "five nominal tests and min q stated")
+# Methods reproducibility
+for good in ["seed 20261225", "seed 20261224", "defined analytical families", "90 tests", "908 eligible miRNAs",
+             "matched on mean-expression decile", "at least 5% of spots", "50 expression- and detection-matched control genes"]:
+    check(good in full, f"Methods reproducibility detail: {good}")
+# Survival and GSE44001
+for good in ["217 CSCC (54 OS events) and 41 ADC (10 OS events)", "Tables S1, S31, S49, S50 and S51",
+             "complete-case models adjusted for age and stage (n = 205; 53 events)", "HR 1.761",
+             "1.613 (1.179–2.206, P = 0.0028)", "SLC38A7 was borderline", "ACTR2 was nominally associated",
+             "14 diameter-0 patients all censored without a DFS event", "zero is likely a missing-value code",
+             "all testable criteria (negative worked example)", "weakly positive for GSK3B"]:
+    check(good in full or good in full_all, f"v45 result wording: {good}")
+check("Table S51" in full and "S1–S51" in full and "Tables S42–S51" in full and "S51 (TCGA-CSCC overall-survival" in full, "S51 cited in text and supplementary list")
+# Table 2 checks
+check(len(doc.tables) == 3, f"tables = {len(doc.tables)}")
+check(len(doc.inline_shapes) == 7, f"inline figures = {len(doc.inline_shapes)}")
+t1, t2 = doc.tables[0], doc.tables[1]
+check(len(t1.rows) == 11 and len(t1.columns) == 4, f"Table 1 shape {len(t1.rows)}x{len(t1.columns)}")
+check(len(t2.rows) == 6 and len(t2.columns) == 5, f"Table 2 shape {len(t2.rows)}x{len(t2.columns)}")
+t2txt = "\n".join(c.text for r in t2.rows for c in r.cells)
+for gene in ["GSK3B", "ARPC1B", "PIK3CA", "ITGB1", "SLC38A7", "ARPC5", "PARD6B", "CTNNB1", "DHODH", "ACTR2"]:
+    check(gene in t2txt, f"Table 2 contains {gene}")
+check("0/9 met (i)–(iii) together" in t2txt, "Table 2 overall 0/9")
+check("fails all testable criteria (negative worked example)" in t2txt, "Table 2 ACTR2 all testable criteria")
+check("diameter 0" in t1._element.xml or "diameter 0" in "\n".join(c.text for r in t1.rows for c in r.cells), "Table 1 note diameter 0 present")
+# banned internal / stale wording
+banned = [r"\bv4[0-4]\b", r"withdrawn", r"four-stage", r"in-house", r"During revision", r"has been corrected", r"was corrected", r"no DOI", r"previously reported", r"earlier version", r"accounting error", r"all predefined criteria", r"prespecified level"]
+for pat in banned:
+    check(re.search(pat, full, flags=re.I) is None, f"no internal/revision wording: {pat}")
+# references and DOI
+DOI = "https://doi.org/10.5281/zenodo.25665980"
+check(DOI in full, "main text contains Zenodo concept DOI")
+check(full.count("10.5281/zenodo.25665980") >= 3, f"main text Zenodo DOI occurrences = {full.count('10.5281/zenodo.25665980')}")
+check("https://github.com/MiaoShengdi/cervical-cancer-macropinocytosis" in full, "main text contains GitHub URL")
+check("archived in Zenodo" in full, "Code/Data Availability describe Zenodo archive")
+ri = ps.index("References")
+refs = [x for x in ps[ri + 1:] if re.match(r"^\d+\.\s", x)]
+check(len(refs) == 28, f"references = {len(refs)}")
+# figures embedded
+emb = []
+for rel in doc.part.rels.values():
+    if "image" in rel.reltype:
+        emb.append(hashlib.md5(rel.target_part.blob).hexdigest())
+figs = []
+for n in ["Fig1_study_design_bulk.png", "Fig2_TCGA_multiomics_survival.png", "Fig3_public_single_cell.png",
+          "Fig4_protein_external_validation.png", "Fig5_spatial_transcriptomics.png", "Fig6_epithelial_sensitivity.png",
+          "Fig7_independent_spatial_validation.png"]:
+    p = os.path.join(ROOT, "figures_main", n)
+    check(os.path.exists(p), f"figure exists {n}")
+    figs.append(md5(p))
+check(all(f in emb for f in figs), "all Fig1-Fig7 images embedded byte-for-byte")
+
+# Chinese reading version
+cn = Document(CN)
+cnps = [p.text.strip() for p in cn.paragraphs if p.text.strip()]
+cntext = "\n".join(cnps)
+cntext_all = cntext + "\n" + "\n".join(c.text for t in cn.tables for r in t.rows for c in r.cells)
+for pat in ["本次修稿", "撤下", "早期版本", "上一版本", "修稿期间", "更正后的", "四阶段", "译自 v44", "与 v44 一致", "positivity", "不可识别", "置换检验下限", "巨噬细胞最高", "227/43", "FDR 9.1 × 10⁻¹¹", "FDR 2.2 × 10⁻⁶", "1.486", "1.684", "所有标准均失败"]:
+    check(pat not in cntext, f"Chinese reading version clean: {pat}")
+check("译自 v45" in cntext and "与 v45 一致" in cntext, "Chinese reading version version note v45")
+for need in ["2.1 × 10⁻¹¹", "6.9 × 10⁻⁷", "−0.0002", "217 例 CSCC", "41 例 ADC", "表 S49", "表 S50", "表 S51",
+             "14 例直径 0", "所有可检验标准均失败（反面示例）", "经验匹配对照下限", "种子 20261224", "90 项检验", "908 个可检验 miRNA",
+             "ACTR2 在肥大细胞（均值 0.520）、巨噬细胞（0.519", "217 例可评估"]:
+    check(need in cntext_all, f"Chinese reading version contains: {need}")
+check("2/(50+1) = 0.0392" in cntext, "Chinese matched-control P floor")
+check("n_m,d × n_n,d/(n_m,d + n_n,d)" in cntext, "Chinese harmonic weight formula")
+check("没有候选基因同时达到标准（i）–（iii）" in cntext, "Chinese abstract 0/9 wording")
+check("限定于十分位 2–7（排除第 8 十分位）时，PARD6B 为 +0.105" in cntext and "MPscore 为 +0.177（0.100–0.256）" in cntext, "Chinese deciles 2-7 sensitivity")
+check("10.5281/zenodo.25665980" in cntext, "Chinese contains Zenodo DOI")
+check(len(cn.tables) == 3 and len(cn.inline_shapes) == 7, "Chinese tables/figures")
+cnrefs = [x for x in cnps[cnps.index("参考文献") + 1:] if re.match(r"^\d+\.\s", x)] if "参考文献" in cnps else []
+check(len(cnrefs) == 28, f"Chinese references = {len(cnrefs)}")
+
+# Workbook
+wb = load_workbook(XLSX, read_only=True, data_only=True)
+names = wb.sheetnames
+check(len(names) == 47 and names[0] == "README", f"workbook sheets = {len(names)}")
+check(all(len(s) <= 31 for s in names), "all sheet names <= 31 chars")
+for good in ["S2_Weighting_Scheme_Ranges", "S6_Restricted_Epithelial", "S16_MatchedControl_27Tests", "S31_NineGene_Audit",
+             "S36_Restricted_Deciles", "S42_NineGene_Bulk_Platform_LOO", "S43_NineGene_ADC", "S44_NineGene_SingleCell_Summary",
+             "S47_NineGene_Restricted_Spatial", "S48_NineGene_Window_Sensitivity", "S49_GSE44001_Adj_Sensitivity",
+             "S50_TCGA_ZeroTime_Censoring", "S51_TCGA_Adjusted_OS"]:
+    check(good in names, f"sheet exists {good}")
+readme_txt = "\n".join(str(v) for row in wb["README"].iter_rows(values_only=True) for v in row if v is not None)
+for pat in ["v41", "v42", "v43", "v44", "release", "Stale", "Important changes", "replaced"]:
+    check(pat.lower() not in readme_txt.lower(), f"README sheet clean: {pat}")
+for need in ["10.5281/zenodo.25665980", "https://github.com/MiaoShengdi/cervical-cancer-macropinocytosis",
+             "repository authors Jinxin Wu, Shengdi Miao, Yang Liu", "S48", "S49", "S50", "S51", "S6", "2/(50+1)",
+             "217 CSCC", "41 ADC", "pairwise-complete miRNA", "empirical matched-control P value", "epithelial decile overlap diagnostics"]:
+    check(need in readme_txt, f"README sheet contains: {need}")
+
+d16 = pd.read_excel(XLSX, sheet_name="S16_MatchedControl_27Tests")
+check(len(d16) == 27 and int((d16["empirical_p_two_sided"] < 0.05).sum()) == 5, "S16 27 rows, five raw P<0.05")
+s1 = pd.read_excel(XLSX, sheet_name="S1_Survival")
+check(len(s1) == 67, f"S1 rows = {len(s1)} (20+10+10+7+10+10)")
+check(set(s1[s1["cohort"]=="TCGA-CSCC"]["n"].astype(int)) <= {205, 184, 217}, "S1 TCGA n values 217/205/184")
+check(set(s1[s1["cohort"]=="TCGA-ADC"]["n"].astype(int)) == {41}, "S1 ADC n = 41")
+ea = s1[s1["analysis_set"].astype(str).str.startswith("E.")]
+eb = s1[s1["analysis_set"].astype(str).str.startswith("F.")]
+check(len(ea) == 10 and len(eb) == 10 and set(ea["n"].astype(int)) == {205} and set(ea["events"].astype(int)) == {53}, "S1 model E 10 rows n=205 events=53")
+check(len(eb) == 10 and set(eb["n"].astype(int)) == {184} and set(eb["events"].astype(int)) == {43}, "S1 model F 10 rows n=184 events=43")
+d2 = pd.read_excel(XLSX, sheet_name="S2_Weighting_Scheme_Ranges").set_index("feature")
+check(str(d2.loc["ACTR2", "range_text"]) == "-0.285 to -0.0002", "S2 ACTR2 range_text updated")
+d31 = pd.read_excel(XLSX, sheet_name="S31_NineGene_Audit")
+check(len(d31) == 10 and "top_negative_mirna_name" in d31.columns and "top_negative_mirna_n" in d31.columns, "S31 has miRNA name/n columns")
+d31i = d31.set_index("gene")
+check(str(d31i.loc["ITGB1", "top_negative_mirna_name"]) == "hsa-miR-378a-5p" and int(d31i.loc["ITGB1", "top_negative_mirna_n"]) == 301, "S31 ITGB1 miRNA annotation")
+check(str(d31i.loc["ARPC1B", "top_negative_mirna_name"]) == "hsa-miR-23b-3p" and int(d31i.loc["ARPC1B", "top_negative_mirna_n"]) == 301, "S31 ARPC1B miRNA annotation")
+check(str(d31i.loc["ACTR2", "top_negative_mirna_name"]) == "hsa-miR-20b-3p" and int(d31i.loc["ACTR2", "top_negative_mirna_n"]) == 287, "S31 ACTR2 miRNA annotation")
+check(int((d31["overall"].astype(str).str.contains("Not validated")).sum()) == 9 and "Negative worked example" in str(d31i.loc["ACTR2", "overall"]), "S31 overall verdicts")
+check("fails all testable criteria" in str(d31i.loc["ACTR2", "overall"]).lower() or "fails all testable criteria" in str(d31i.loc["ACTR2", "verdict"]).lower(), "S31 ACTR2 all testable criteria")
+d36 = pd.read_excel(XLSX, sheet_name="S36_Restricted_Deciles")
+check(d36.shape == (10, 5) and d36["n_malignant"].astype(int).sum() == 4914 and d36["n_normal"].astype(int).sum() == 2621, "S36 decile overlap counts sum 4914/2621")
+check(list(d36["n_malignant"].astype(int)) == [15,41,255,482,607,648,686,715,727,738], "S36 malignant counts exact")
+check(list(d36["n_normal"].astype(int)) == [739,712,499,271,147,105,67,39,26,16], "S36 normal counts exact")
+d51 = pd.read_excel(XLSX, sheet_name="S51_TCGA_Adjusted_OS")
+check(d51.shape == (10, 13), f"S51 shape {d51.shape}")
+check(set(d51["n_age_stage"].astype(int)) == {205} and set(d51["events_age_stage"].astype(int)) == {53}, "S51 model A n=205 events=53")
+check(set(d51["n_age_stage_grade"].astype(int)) == {184} and set(d51["events_age_stage_grade"].astype(int)) == {43}, "S51 model B n=184 events=43")
+q = d51.set_index("gene")
+check(abs(q.loc["ITGB1", "HR_age_stage"] - 1.7612) < 0.001 and abs(q.loc["ITGB1", "P_age_stage"] - 0.0001183) < 1e-5, "S51 ITGB1 model A exact")
+check(abs(q.loc["ITGB1", "HR_age_stage_grade"] - 1.6128) < 0.001 and abs(q.loc["ITGB1", "P_age_stage_grade"] - 0.002767) < 1e-4, "S51 ITGB1 model B exact")
+check(abs(q.loc["ACTR2", "HR_age_stage"] - 1.3868) < 0.001 and abs(q.loc["ACTR2", "P_age_stage"] - 0.03416) < 1e-4, "S51 ACTR2 model A exact")
+check(abs(q.loc["ACTR2", "HR_age_stage_grade"] - 1.4273) < 0.001 and abs(q.loc["ACTR2", "P_age_stage_grade"] - 0.03567) < 1e-4, "S51 ACTR2 model B exact")
+for g in ["GSK3B", "ARPC1B", "PIK3CA", "ARPC5", "PARD6B", "CTNNB1", "DHODH"]:
+    check(q.loc[g, "P_age_stage"] > 0.10 and q.loc[g, "P_age_stage_grade"] > 0.10, f"S51 {g} adjusted P > 0.10")
+
+for legacy in ["table_target_multiomics_summary.csv", "table_TME_target_cor.csv", "table_multiomics_variance_decomposition.csv", "table_survival_robustness_v8.csv", "tcga_multivariable_cox_summary.csv", "v41_tcga_9genes_top_negative_mirna.csv"]:
+    check(not os.path.exists(os.path.join(ROOT, "source_tables", legacy)), f"legacy source table absent {legacy}")
+
+for p, label in [(README, "README_v45.md"), (REPORT, "review report"), (MANIFEST, "manifest"), (ZIP, "zip")]:
+    check(os.path.exists(p), f"{label} exists")
+readme_md = open(README, encoding="utf-8").read()
+for need in ["Supplementary_Tables_v45.xlsx", "v45_high_density_package.zip", "47-sheet", "S49", "S50", "S51", "115 promoter probes", "third cohort for PARD6B", "82/43", "10.5281/zenodo.25665980", "Jinxin Wu, Shengdi Miao, Yang Liu", "217 informative", "2/(50+1)", "seed 20261224", "empirical matched-control floor", "47-sheet"]:
+    check(need in readme_md, f"README_v45.md contains: {need}")
+check(not any(f.startswith("Cervical_Cancer_Macropinocytosis_Biomolecules_v44") or f == "Supplementary_Tables_v44.xlsx" or f == "Review_Report_v43_to_v44.docx" or f == "v44_high_density_package.zip" for f in os.listdir(ROOT)), "no v44 deliverables in v45 root")
+check(os.path.exists(os.path.join(ROOT, "requirements_freeze.txt")), "requirements_freeze exists")
+check(os.path.exists(os.path.join(ROOT, "sessionInfo.txt")), "sessionInfo exists")
+
+bad_compile = []
+for f in sorted(os.listdir(os.path.join(ROOT, "code"))):
+    if f.endswith(".py"):
+        try:
+            py_compile.compile(os.path.join(ROOT, "code", f), doraise=True)
+        except Exception as e:
+            bad_compile.append((f, str(e)))
+check(not bad_compile, f"all python compile: bad={bad_compile}")
+
+if os.path.exists(MANIFEST):
+    rows = list(csv.DictReader(open(MANIFEST, encoding="utf-8")))
+    check(len(rows) > 100, f"manifest entries = {len(rows)}")
+    bad = []
+    for r in rows:
+        p = os.path.join(ROOT, r["relative_path"].replace("/", os.sep))
+        if not os.path.exists(p) or os.path.getsize(p) != int(r["bytes"]) or hashlib.sha256(open(p, "rb").read()).hexdigest() != r["sha256"]:
+            bad.append(r["relative_path"])
+    check(not bad, f"manifest hashes match ({len(bad)} bad)")
+
+if os.path.exists(ZIP):
+    z = zipfile.ZipFile(ZIP)
+    check(z.testzip() is None, "zip integrity")
+    zl = z.namelist()
+    for req in ["Cervical_Cancer_Macropinocytosis_Biomolecules_v45_strict.docx", "Cervical_Cancer_Macropinocytosis_Biomolecules_v45_中文阅读版.docx",
+                "Supplementary_Tables_v45.xlsx", "Review_Report_v44_to_v45.docx", "README_v45.md", "CODE_MANIFEST_v45.csv",
+                "source_tables/v45_tcga_cscc_adjusted_os.csv", "source_tables/v44_gse44001_adjustment_sensitivity.csv", "source_tables/v44_tcga_zero_time_audit.csv", "source_tables/v44_tcga_10genes_top_negative_mirna.csv", "figures_main/Fig6_epithelial_sensitivity.png"]:
+        check(any(x == req or x.endswith("/" + req) for x in zl), f"zip contains {req}")
+    check(not any("__pycache__" in x for x in zl), "zip has no __pycache__")
+    check(not any(x.endswith(".pyc") for x in zl), "zip has no .pyc")
+    check(not any("v44_strict" in x or "v44_中文" in x or "Supplementary_Tables_v44" in x for x in zl), "zip has no v44 deliverables")
+
+print("\nRESULT:", "ALL PASS" if not fails else f"{len(fails)} FAIL")
+if fails:
+    print("FAILED:", fails)
+    sys.exit(1)
