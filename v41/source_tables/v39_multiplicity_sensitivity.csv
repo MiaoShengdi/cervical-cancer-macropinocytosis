@@ -1,0 +1,4 @@
+family,n_tests,min_raw_p,n_raw_p_lt_005,min_BH_q,n_BH_q_lt_005,min_Holm_p,n_Holm_p_lt_005,note
+four-stage_24,24,0.0392156862745098,7,0.13445378151260504,0,1.0,0,BH q in Table S10
+independent_section_27,27,0.0392156862745098,5,0.2117664,0,1.0,0,BH q across 27 matched-control tests in Tables S16/S18
+combined_51,51,0.0392156862745098,12,0.166668,0,1.0,0,Combined 51-test sensitivity q in Tables S10/S16/S18

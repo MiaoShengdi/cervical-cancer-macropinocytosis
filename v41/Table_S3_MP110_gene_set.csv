@@ -1,0 +1,111 @@
+﻿No.,Gene symbol,Gene name,Functional module,Effect on macropinocytosis,Role in macropinocytosis,Supporting reference (PMID)
+1,KRAS,"KRAS proto-oncogene, GTPase",A. Upstream signalling,Promotes,Ras GTPase; activates PI3K-RAC1-PAK1 signalling to drive membrane ruffling and macropinosome formation.,39879317; 34136107; 32101748
+2,HRAS,"HRAS proto-oncogene, GTPase",A. Upstream signalling,Promotes,Ras-family GTPase; oncogenic HRAS promotes membrane ruffling and macropinocytic nutrient uptake.,39879317; 34136107; 32101748
+3,NRAS,"NRAS proto-oncogene, GTPase",A. Upstream signalling,Promotes,Ras-family GTPase; contributes to Ras-driven macropinocytosis and extracellular protein uptake.,39879317; 34136107; 32101748
+4,PIK3CB,"phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit beta",A. Upstream signalling,Promotes,PI3K-beta catalytic subunit; required for growth-factor-induced and basal macropinocytosis.,31409694; 29046393
+5,PIK3CA,"phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha",A. Upstream signalling,Promotes,PI3K-alpha catalytic subunit; context-dependent PI3K signalling that supports macropinocytosis.,28973876; 41134579
+6,PTEN,phosphatase and tensin homolog,A. Upstream signalling,Inhibits,Lipid phosphatase opposing PI3K-PIP3 signalling; PTEN loss enhances macropinocytosis.,41134579; 31409694; 32101748
+7,RAC1,Rac family small GTPase 1,A. Upstream signalling,Promotes,Rho-family GTPase; drives actin membrane ruffling and macropinosome formation.,28467910; 29046393; 38712822
+8,CDC42,cell division cycle 42,A. Upstream signalling,Promotes,Rho-family GTPase; cooperates with RAC1 in actin remodelling and membrane ruffling.,27050483; 39000072
+9,DOCK1,dedicator of cytokinesis 1,A. Upstream signalling,Promotes,Rac-specific guanine nucleotide exchange factor; activates RAC1 to promote macropinocytosis.,28467910; 29432733; 29046393
+10,ELMO1,engulfment and cell motility 1,A. Upstream signalling,Promotes,DOCK1-binding partner; forms the ELMO1-DOCK1 complex that activates RAC1.,28467910; 29432733; 29046393
+11,PAK1,p21 (RAC1) activated kinase 1,A. Upstream signalling,Promotes,RAC1/CDC42 effector kinase; regulates actin remodelling and macropinosome closure.,29871936; 31061124; 31257175
+12,PAK2,p21 (RAC1) activated kinase 2,A. Upstream signalling,Inhibits,PAK-family kinase; restrains excessive phagocytic and macropinocytic uptake in macrophages.,41218112
+13,MTOR,mechanistic target of rapamycin kinase,A. Upstream signalling,Context-dependent,Nutrient-sensing kinase; mTORC1 and mTORC2 bidirectionally regulate macropinocytosis.,31732667; 32101748; 30242175
+14,TSC1,TSC complex subunit 1,A. Upstream signalling,Inhibits,TSC complex subunit; negatively regulates mTORC1 and limits macropinocytosis.,30242175; 33593821
+15,TSC2,TSC complex subunit 2,A. Upstream signalling,Inhibits,TSC complex subunit; loss activates mTORC1 and increases macropinocytosis.,30242175; 33593821
+16,PRKAA1,protein kinase AMP-activated catalytic subunit alpha 1,A. Upstream signalling,Promotes,AMPK catalytic alpha-1 subunit; nutrient-stress signalling that can enhance macropinocytosis.,33958764; 37289199
+17,PRKAA2,protein kinase AMP-activated catalytic subunit alpha 2,A. Upstream signalling,Promotes,AMPK catalytic alpha-2 subunit; nutrient-stress signalling that can enhance macropinocytosis.,33958764; 37289199
+18,DHODH,dihydroorotate dehydrogenase (quinone),A. Upstream signalling,Promotes,Pyrimidine synthesis enzyme; maintains NRP1 O-GlcNAcylation and surface localization for macropinocytosis.,40816268
+19,NRP1,neuropilin 1,A. Upstream signalling,Promotes,Transmembrane co-receptor; promotes macropinosome formation downstream of DHODH.,40816268
+20,AGER,advanced glycosylation end-product specific receptor,A. Upstream signalling,Promotes,AGE receptor; couples to DIAPH1 to drive RAC1-dependent macropinocytosis.,39879317
+21,DIAPH1,diaphanous related formin 1,A. Upstream signalling,Promotes,Formin; mediates AGER-dependent RAC1 activation and macropinosome formation.,39879317
+22,WASF1,WASP family member 1,B. Cytoskeleton and membrane protrusion,Promotes,WAVE complex subunit; activates Arp2/3 to drive actin nucleation and membrane ruffling.,34165494; 38712822; 33978708
+23,WASF2,WASP family member 2,B. Cytoskeleton and membrane protrusion,Promotes,WAVE complex subunit; activates Arp2/3 to drive actin nucleation and membrane ruffling.,34165494; 38712822; 33978708
+24,CYFIP1,cytoplasmic FMR1 interacting protein 1,B. Cytoskeleton and membrane protrusion,Promotes,WAVE regulatory complex subunit; links RAC1 signalling to actin polymerization.,34165494; 38712822; 33978708
+25,ABI1,abl interactor 1,B. Cytoskeleton and membrane protrusion,Promotes,WAVE complex subunit; supports WAVE-mediated actin nucleation at membrane ruffles.,34165494; 38712822; 33978708
+26,NCKAP1,NCK associated protein 1,B. Cytoskeleton and membrane protrusion,Promotes,WAVE complex subunit; stabilizes the complex and promotes membrane ruffling.,34165494; 38712822; 33978708
+27,BRK1,BRICK1 subunit of SCAR/WAVE actin nucleating complex,B. Cytoskeleton and membrane protrusion,Promotes,WAVE complex subunit; required for WAVE complex stability and actin nucleation.,34165494; 38712822; 33978708
+28,ACTR2,actin related protein 2,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex core subunit; mediates branched actin polymerization at macropinocytic cups.,42671551; 39817564
+29,ACTR3,actin related protein 3,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex core subunit; mediates branched actin polymerization at macropinocytic cups.,42671551; 39817564
+30,ARPC1A,actin related protein 2/3 complex subunit 1A,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex subunit; supports branched actin network assembly during macropinocytosis.,42671551; 39817564
+31,ARPC1B,actin related protein 2/3 complex subunit 1B,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex subunit; supports branched actin network assembly during macropinocytosis.,42671551; 39817564
+32,ARPC2,actin related protein 2/3 complex subunit 2,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex subunit; supports branched actin network assembly during macropinocytosis.,42671551; 39817564
+33,ARPC3,actin related protein 2/3 complex subunit 3,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex subunit; supports branched actin network assembly during macropinocytosis.,42671551; 39817564
+34,ARPC4,actin related protein 2/3 complex subunit 4,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex subunit; supports branched actin network assembly during macropinocytosis.,42671551; 39817564
+35,ARPC5,actin related protein 2/3 complex subunit 5,B. Cytoskeleton and membrane protrusion,Promotes,Arp2/3 complex subunit; supports branched actin network assembly during macropinocytosis.,42671551; 39817564
+36,CYRIA,CYFIP related Rac1 interactor A,B. Cytoskeleton and membrane protrusion,Inhibits,RAC1-binding negative regulator; fine-tunes local actin polymerization at nascent macropinosomes.,34165494
+37,CYRIB,CYFIP related Rac1 interactor B,B. Cytoskeleton and membrane protrusion,Inhibits,RAC1-buffering negative regulator of WAVE; modulates macropinocytic cargo uptake and trafficking.,38712822
+38,CARMIL1,capping protein regulator and myosin 1 linker 1,B. Cytoskeleton and membrane protrusion,Promotes,Actin capping protein regulator; promotes actin polymerization and macropinosome formation.,39602282
+39,CFL1,cofilin 1,B. Cytoskeleton and membrane protrusion,Promotes,Cofilin; actin severing and depolymerization that supports macropinocytic actin dynamics.,40213667
+40,MICAL2,"microtubule associated monooxygenase, calponin and LIM domain containing 2",B. Cytoskeleton and membrane protrusion,Promotes,Actin-depolymerizing monooxygenase; promotes macropinocytosis and KRAS/EMT signalling.,39745352
+41,SEPTIN2,septin 2,B. Cytoskeleton and membrane protrusion,Promotes,Septin; binds mature macropinosomes and supports fusion with endosomal compartments.,27551056
+42,SEPTIN6,septin 6,B. Cytoskeleton and membrane protrusion,Promotes,Septin; contributes to septin filament formation and macropinosome maturation.,27551056
+43,SEPTIN7,septin 7,B. Cytoskeleton and membrane protrusion,Promotes,Septin; contributes to septin filament formation and macropinosome maturation.,27551056
+44,SEPTIN9,septin 9,B. Cytoskeleton and membrane protrusion,Promotes,Septin; contributes to septin filament formation and macropinosome maturation.,27551056
+45,SEPTIN11,septin 11,B. Cytoskeleton and membrane protrusion,Promotes,Septin; contributes to septin filament formation and macropinosome maturation.,27551056
+46,PLD2,phospholipase D2,C. Membrane phospholipid metabolism,Promotes,Phospholipase D2; generates phosphatidic acid at membrane ruffles in response to membrane tension.,31391241
+47,PIP5K1A,phosphatidylinositol-4-phosphate 5-kinase type 1 alpha,C. Membrane phospholipid metabolism,Context-dependent,"PI(4,5)P2-generating kinase; context-dependent regulation of ruffling and macropinosome closure.",42901885; 33722976
+48,PTP4A1,protein tyrosine phosphatase 4A1,C. Membrane phospholipid metabolism,Promotes,Phosphatase; converts phosphoinositides to PI(3)P and promotes membrane ruffling.,38948056
+49,PTP4A3,protein tyrosine phosphatase 4A3,C. Membrane phospholipid metabolism,Promotes,Phosphatase; converts phosphoinositides to PI(3)P and promotes macropinocytosis and invasion.,38948056
+50,OCRL,OCRL inositol polyphosphate-5-phosphatase,C. Membrane phospholipid metabolism,Promotes,"Inositol 5-phosphatase; clears PI(4,5)P2 to enable macropinosome closure and fission.",33722976
+51,INPP5B,inositol polyphosphate-5-phosphatase B,C. Membrane phospholipid metabolism,Promotes,Inositol 5-phosphatase; cooperates with OCRL in macropinosome closure.,33722976
+52,APPL1,"adaptor protein, phosphotyrosine interacting with PH domain and leucine zipper 1",C. Membrane phospholipid metabolism,Promotes,Rab5 effector adaptor; recruits OCRL and INPP5B to closing macropinosomes.,33722976
+53,RAB5A,"RAB5A, member RAS oncogene family",D. Macropinosome maturation and trafficking,Promotes,Small GTPase; marks early macropinosomes and promotes closure and endosomal identity.,33722976; 42852846
+54,PIK3C3,phosphatidylinositol 3-kinase catalytic subunit type 3,D. Macropinosome maturation and trafficking,Promotes,VPS34 PI3K; generates PI(3)P for macropinosome maturation and endosomal trafficking.,42852846; 30242175
+55,PIKFYVE,"phosphoinositide kinase, FYVE-type zinc finger containing",D. Macropinosome maturation and trafficking,Promotes,"PI(3,5)P2 kinase; regulates macropinosome size, maturation and lysosomal fusion.",27623384; 37382666; 27669461
+56,RAB7A,"RAB7A, member RAS oncogene family",D. Macropinosome maturation and trafficking,Promotes,Late-endosomal GTPase; mediates macropinosome-lysosome fusion.,41852341; 39817564
+57,RAB34,"RAB34, member RAS oncogene family",D. Macropinosome maturation and trafficking,Promotes,Rab GTPase; translocates to membrane ruffles and regulates lysosomal positioning and macropinocytosis.,29622794
+58,RAB10,"RAB10, member RAS oncogene family",D. Macropinosome maturation and trafficking,Promotes,Rab GTPase; promotes macropinosome maturation and signalling-endosome formation.,32853409; 34112916; 42852846
+59,LRRK2,leucine rich repeat kinase 2,D. Macropinosome maturation and trafficking,Promotes,Kinase; phosphorylates RAB10 to block recycling and promote macropinosome maturation.,32853409
+60,EHBP1L1,EH domain binding protein 1 like 1,D. Macropinosome maturation and trafficking,Inhibits,Effector of RAB10; promotes tubule recycling and attenuates macropinosome maturation.,32853409
+61,RAB8A,"RAB8A, member RAS oncogene family",D. Macropinosome maturation and trafficking,Promotes,Rab GTPase; mediates recycling of macropinosomal components back to the plasma membrane.,30966999; 42852846
+62,RAB11A,"RAB11A, member RAS oncogene family",D. Macropinosome maturation and trafficking,Promotes,Rab GTPase; participates in macropinosome recycling to the plasma membrane.,30966999; 42852846
+63,ARF6,ARF GTPase 6,D. Macropinosome maturation and trafficking,Promotes,"Arf GTPase; regulates macropinosome formation, sealing and inward transport.",30969891
+64,SNX3,sorting nexin 3,D. Macropinosome maturation and trafficking,Promotes,Retromer component; maintains lysosomal proteolytic capacity for macropinocytic cargo degradation.,39310106
+65,TSG101,tumor susceptibility 101,D. Macropinosome maturation and trafficking,Promotes,ESCRT-I subunit; supports post-entry trafficking of macropinosomes.,27764233
+66,VPS4A,vacuolar protein sorting 4 homolog A,D. Macropinosome maturation and trafficking,Promotes,ESCRT AAA-ATPase; required for Wnt-induced macropinocytosis and multivesicular-body function.,31061124
+67,VPS4B,vacuolar protein sorting 4 homolog B,D. Macropinosome maturation and trafficking,Promotes,ESCRT AAA-ATPase; required for ESCRT-dependent macropinocytic trafficking.,31061124
+68,ATP6V1A,ATPase H+ transporting V1 subunit A,D. Macropinosome maturation and trafficking,Promotes,V-ATPase V1 subunit; contributes to plasma-membrane V-ATPase function and RAC1 activation.,31827278
+69,TCIRG1,"T cell immune regulator 1, ATPase H+ transporting V0 subunit a3",D. Macropinosome maturation and trafficking,Promotes,V-ATPase V0 subunit; contributes to V-ATPase-dependent macropinocytosis.,31827278
+70,TMEM206,proton activated chloride channel 1,D. Macropinosome maturation and trafficking,Promotes,Proton-activated chloride channel; drives osmotic shrinkage and maturation of macropinosomes.,35590106
+71,SLC38A7,solute carrier family 38 member 7,D. Macropinosome maturation and trafficking,Promotes,Lysosomal glutamine/asparagine transporter; couples macropinocytic cargo to mTORC1 activation.,35561222
+72,SLC9A1,solute carrier family 9 member A1,D. Macropinosome maturation and trafficking,Context-dependent,Na+/H+ exchanger NHE1; context-dependent regulation of membrane ruffling and macropinocytosis.,36130017; 39602282
+73,ANKFY1,ankyrin repeat and FYVE domain containing 1,D. Macropinosome maturation and trafficking,Promotes,Rab5 effector; promotes macropinosome formation and endosomal trafficking.,27872138; 35676405
+74,SDC1,syndecan 1,"E. Receptor, adhesion and microenvironment",Promotes,Heparan sulfate proteoglycan co-receptor; supports KRAS-driven macropinocytosis and nutrient uptake.,30918400; 40713971
+75,LGALS3,galectin 3,"E. Receptor, adhesion and microenvironment",Promotes,Galectin-3; cross-links integrins to sustain KRAS-dependent macropinocytosis and redox balance.,28893801; 34112916
+76,ITGAV,integrin subunit alpha V,"E. Receptor, adhesion and microenvironment",Promotes,Integrin alpha-v subunit; partners with beta-3 to mediate GAL3-dependent macropinocytosis.,28893801
+77,ITGB3,integrin subunit beta 3,"E. Receptor, adhesion and microenvironment",Promotes,Integrin beta-3 subunit; partners with alpha-v to mediate GAL3-dependent macropinocytosis.,28893801
+78,ITGB1,integrin subunit beta 1,"E. Receptor, adhesion and microenvironment",Promotes,Integrin beta-1 subunit; supports GAL3- and PIEZO1-dependent macropinocytic uptake.,34112916; 39258781
+79,PIEZO1,piezo type mechanosensitive ion channel component 1,"E. Receptor, adhesion and microenvironment",Promotes,Mechanosensitive calcium channel; activates integrin beta-1-dependent macropinocytic uptake.,39258781
+80,DDR1,discoidin domain receptor tyrosine kinase 1,"E. Receptor, adhesion and microenvironment",Promotes,Collagen receptor kinase; activates NF-kB-p62-NRF2 signalling to promote macropinocytosis.,36198801
+81,EGFR,epidermal growth factor receptor,"E. Receptor, adhesion and microenvironment",Promotes,Receptor tyrosine kinase; glutamine deprivation enhances EGFR-PAK signalling to drive macropinocytosis.,31257175; 39627191; 33958764
+82,CASR,calcium sensing receptor,"E. Receptor, adhesion and microenvironment",Promotes,Calcium-sensing receptor; mediates calcium-dependent constitutive macropinocytosis.,27050483
+83,IGF1R,insulin like growth factor 1 receptor,"E. Receptor, adhesion and microenvironment",Context-dependent,Receptor tyrosine kinase; context-dependent positive or negative regulation of macropinocytosis.,27835596; 37289199; 33958764
+84,CD99,CD99 molecule,"E. Receptor, adhesion and microenvironment",Promotes,Surface antigen; antibody cross-linking triggers IGF1R-RAS-RAC1-dependent macropinocytic uptake.,27835596
+85,THY1,Thy-1 cell surface antigen,"E. Receptor, adhesion and microenvironment",Promotes,Cell-surface antigen; promotes macropinocytosis of neutrophil-derived mitochondria in cancer stem cells.,41680445
+86,LY6D,lymphocyte antigen 6 family member D,"E. Receptor, adhesion and microenvironment",Promotes,GPI-anchored membrane protein; recruits Src/Ras signalling to promote macropinocytosis in senescent cells.,33168631
+87,NFE2L2,NFE2 like bZIP transcription factor 2,F. Transcriptional and stress regulation,Promotes,NRF2 transcription factor; stress-induced programme that upregulates macropinocytosis.,33740421; 36198801
+88,HIF1A,hypoxia inducible factor 1 subunit alpha,F. Transcriptional and stress regulation,Promotes,Hypoxia-inducible factor; activates EHD2 and CA9 programmes that enhance macropinocytosis.,35177645; 35726024
+89,EHD2,EH domain containing 2,F. Transcriptional and stress regulation,Promotes,Membrane-remodelling protein; HIF-1 target that promotes hypoxia-induced macropinocytosis.,35177645
+90,CA9,carbonic anhydrase 9,F. Transcriptional and stress regulation,Promotes,Carbonic anhydrase IX; HIF-1 target that supports hypoxic macropinocytosis.,35726024
+91,TFEB,transcription factor EB,F. Transcriptional and stress regulation,Promotes,Lysosomal biogenesis transcription factor; supports degradation of macropinocytosed cargo.,30400219
+92,MYC,"MYC proto-oncogene, bHLH transcription factor",F. Transcriptional and stress regulation,Inhibits,Oncogenic transcription factor; restrains lysosomal biogenesis and macroendocytic degradation.,38971196; 41680445
+93,CTNNB1,catenin beta 1,F. Transcriptional and stress regulation,Promotes,Beta-catenin; canonical Wnt effector that transcriptionally promotes macropinocytosis.,40213667; 29871936; 31061124
+94,APC,APC regulator of Wnt signaling pathway,F. Transcriptional and stress regulation,Inhibits,Wnt destruction-complex component; loss activates Wnt-driven macropinocytosis.,31061124; 29871936
+95,AXIN1,axin 1,F. Transcriptional and stress regulation,Inhibits,Wnt destruction-complex component; loss activates Wnt-driven macropinocytosis.,31061124; 29871936
+96,GSK3A,glycogen synthase kinase 3 alpha,F. Transcriptional and stress regulation,Inhibits,GSK3 kinase; constitutively restrains macropinocytosis and is inhibited by Wnt signalling.,35378708; 31061124; 29871936
+97,GSK3B,glycogen synthase kinase 3 beta,F. Transcriptional and stress regulation,Inhibits,GSK3 kinase; constitutively restrains macropinocytosis and is inhibited by Wnt signalling.,35378708; 31061124; 29871936
+98,WNK1,WNK lysine deficient protein kinase 1,F. Transcriptional and stress regulation,Promotes,Serine/threonine kinase; M-CSF-macropinocytosis-WNK1 signalling drives myeloid differentiation.,40436823
+99,IRF8,interferon regulatory factor 8,F. Transcriptional and stress regulation,Promotes,Transcription factor; downstream output of M-CSF-macropinocytosis-WNK1 signalling.,40436823
+100,YAP1,Yes1 associated transcriptional regulator,F. Transcriptional and stress regulation,Promotes,Transcriptional co-activator; restores SDC1 surface localization and macropinocytosis after KRAS inhibition.,40713971
+101,PRKCZ,protein kinase C zeta,F. Transcriptional and stress regulation,Promotes,Atypical PKC isoform; participates in polarity-dependent promotion of macropinocytosis.,39627191
+102,PRKCI,protein kinase C iota,F. Transcriptional and stress regulation,Promotes,Atypical PKC isoform; participates in polarity-dependent promotion of macropinocytosis.,39627191
+103,PARD3,par-3 family cell polarity regulator,F. Transcriptional and stress regulation,Promotes,Polarity scaffold protein; supports aPKC-dependent macropinocytosis under metabolic stress.,39627191
+104,PARD6B,par-6 family cell polarity regulator beta,F. Transcriptional and stress regulation,Promotes,Polarity scaffold protein; supports aPKC-dependent macropinocytosis under metabolic stress.,39627191
+105,MARK3,microtubule affinity regulating kinase 3,F. Transcriptional and stress regulation,Promotes,Polarity-associated kinase of the Par1 family; promotes macropinocytosis under metabolic stress.,39627191
+106,MAP2K4,mitogen-activated protein kinase kinase 4,F. Transcriptional and stress regulation,Promotes,MKK4 kinase; mediates ROS-dependent catastrophic macropinocytosis and methuosis.,31732667
+107,ATG5,autophagy related 5,F. Transcriptional and stress regulation,Inhibits,Autophagy-related protein; autophagy loss triggers compensatory macropinocytosis.,30242175; 33740421
+108,MIR103A1,microRNA 103a-1,G. Non-coding RNA,Inhibits,miR-103/107 family host gene; restrains Src/Ras/ANKFY1 expression and macropinocytic homeostasis.,27872138
+109,MIR103A2,microRNA 103a-2,G. Non-coding RNA,Inhibits,miR-103/107 family host gene; restrains Src/Ras/ANKFY1 expression and macropinocytic homeostasis.,27872138
+110,MIR107,microRNA 107,G. Non-coding RNA,Inhibits,miR-103/107 family miRNA; modulates Src/Ras/ANKFY1 signalling and autophagic-macropinocytic flux.,27872138
