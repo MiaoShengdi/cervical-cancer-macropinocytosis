@@ -1,0 +1,2 @@
+family,n_tests,min_raw_p,n_raw_p_lt_005,min_BH_q,n_BH_q_lt_005,min_Holm_p,n_Holm_p_lt_005,note
+independent_section_27,27,0.0392156862745098,5,0.2117664,0,1.0,0,BH and Holm across all 27 matched-control tests (15 NNLS + 12 marker-module); four-stage family rows removed with the withdrawn layer.
