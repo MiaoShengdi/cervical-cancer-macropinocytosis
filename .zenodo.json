@@ -1,6 +1,6 @@
 {
-  "title": "Cervical cancer macropinocytosis: analysis code and source tables for an evidence-grading audit (v47)",
-  "description": "Analysis code and source tables for the v47 evidence-grading audit of macropinocytosis-related candidates in cervical cancer. The study integrates public bulk, TCGA-CESC multi-omics and survival, single-cell, spatial transcriptomic and protein data, and evaluates all nine screen-positive genes from a 110-gene CSCC screen (GSK3B, ARPC1B, PIK3CA, ITGB1, SLC38A7, ARPC5, PARD6B, CTNNB1, DHODH) with ACTR2 retained as a negative worked example. v47 makes eight substantive corrections: precise unweighted standardized difference definition for the spatial statistic; epithelial-stratified restricted-support descriptive estimand naming versus linear WLS adjustment; BH correction over m = 95 evaluable genes; SCC-marker correlations as two BH families (81 and 9 tests); primary GSE44001 complete-case model restricted to tumour diameter >0 (n = 286, 38 DFS events) with n = 300 and stage-only sensitivity analyses and updated Figure 4D; epithelial content difference reported as depth-overlap-weighted +0.721 and unweighted +0.770; Table 2 note that spot-level WLS/OLS P values are descriptive summaries and not criterion inputs; and explicit Discussion statement on the 14 diameter-zero cases excluded from the primary model and retained in sensitivity analysis. The Chinese reading version is synchronized. The analysis is entirely in silico and uses publicly available data.",
+  "title": "Cervical cancer macropinocytosis: analysis code and source tables for an evidence-grading audit (v48)",
+  "description": "Analysis code and source tables for the v48 release accompanying the evidence-grading audit of macropinocytosis-related candidates in cervical cancer. The study integrates public bulk, TCGA-CESC multi-omics and survival, single-cell, spatial transcriptomic and protein data, and evaluates all nine screen-positive genes from a 110-gene CSCC screen (GSK3B, ARPC1B, PIK3CA, ITGB1, SLC38A7, ARPC5, PARD6B, CTNNB1, DHODH) with ACTR2 retained as a negative worked example. v48 is a presentational revision of v47: Figures 5 and 6 were redrawn to the same 7.2-in canvas, typography, spine weights, panel-letter placement and blue/orange/teal/purple palette used by Figures 1–4 and 7; Figure 5A adds the annotation '76–79% at floor' beside the collapsed ITGB1 boxplot, and Figure 5D/6C labels use 'linear epithelial-adjusted/adj.' terminology. All data, estimates, confidence intervals, models, tables, text and conclusions are unchanged from v47. The analysis is entirely in silico and uses publicly available data.",
   "creators": [
     {"name": "Wu, Jinxin"},
     {"name": "Miao, Shengdi"},
@@ -10,6 +10,6 @@
   "license": "MIT",
   "upload_type": "software",
   "access_right": "open",
-  "version": "v47",
+  "version": "v48",
   "language": "eng"
 }
